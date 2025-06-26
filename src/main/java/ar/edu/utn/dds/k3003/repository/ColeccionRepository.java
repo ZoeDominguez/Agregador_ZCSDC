@@ -8,7 +8,9 @@ import java.util.Optional;
 public interface ColeccionRepository {
 
   Optional<Coleccion> findById(String id);
+
   Coleccion save(Coleccion col);
+
   List<Coleccion> findAll();
 
 }

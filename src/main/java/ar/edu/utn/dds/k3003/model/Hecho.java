@@ -3,11 +3,20 @@ package ar.edu.utn.dds.k3003.model;
 import java.time.LocalDate;
 import java.util.Objects;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.Data;
 
 @Data
+@Entity
+@Table(name = "Hecho")
 public class Hecho {
-    private String titulo, descripcion, lugar, id;
+
+    @Id
+    private String id;
+
+    private String titulo, descripcion, lugar;
     private String coleccionNombre;
     private LocalDate fecha, fecha_carga;
     private String origen;

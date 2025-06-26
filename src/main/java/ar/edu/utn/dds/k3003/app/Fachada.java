@@ -6,6 +6,9 @@ import java.util.NoSuchElementException;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import ar.edu.utn.dds.k3003.facades.FachadaAgregador;
 import ar.edu.utn.dds.k3003.facades.FachadaFuente;
 import ar.edu.utn.dds.k3003.facades.dtos.ConsensosEnum;
@@ -14,10 +17,24 @@ import ar.edu.utn.dds.k3003.facades.dtos.HechoDTO;
 import ar.edu.utn.dds.k3003.model.Agregador;
 import ar.edu.utn.dds.k3003.model.Fuente;
 import ar.edu.utn.dds.k3003.model.Hecho;
+import ar.edu.utn.dds.k3003.repository.ColeccionRepository;
+import ar.edu.utn.dds.k3003.repository.InMemoryColeccionRepo;
 
+@Service
 public class Fachada implements FachadaAgregador {
 
   private Agregador agregador = new Agregador();
+
+  private ColeccionRepository coleccionRepository;
+
+  protected Fachada() {
+    this.coleccionRepository = new InMemoryColeccionRepo();
+  }
+
+  @Autowired
+  public Fachada(ColeccionRepository coleccionRepository) {
+    this.coleccionRepository = coleccionRepository;
+  }
 
   @Override
   public FuenteDTO agregar(FuenteDTO fuenteDto) {
