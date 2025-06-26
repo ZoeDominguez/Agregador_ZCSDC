@@ -1,11 +1,10 @@
 package ar.edu.utn.dds.k3003.model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Objects;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Data
@@ -14,17 +13,45 @@ import lombok.Data;
 public class Hecho {
 
     @Id
+    @Column(name = "id", nullable = false, unique = true)
     private String id;
 
-    private String titulo, descripcion, lugar;
+    @Column(name = "nombre_coleccion", nullable = false)
     private String coleccionNombre;
-    private LocalDate fecha, fecha_carga;
+
+    @Column(name = "titulo", nullable = false)
+    private String titulo;
+
+    @Column(name = "fecha_creacion")
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "descripcion", nullable = false)
+    private String descripcion;
+
+    @Column(name = "lugar", nullable = false)
+    private String lugar;
+
+    @Column(name = "fecha", nullable = false)
+    private LocalDate fecha;
+
+    @Column(name = "fecha_carga", nullable = false)
+    private LocalDate fecha_carga;
+
+    @Column(name = "origen", nullable = false)
     private String origen;
 
-    public Hecho(String titulo, String id, String coleccion) {
-        this.titulo = titulo;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "Fuente_id", referencedColumnName = "id")
+    private Fuente fuente;
+
+    public Hecho() {
+    }
+
+    public Hecho(String id, String nombreColeccion, String titulo) {
         this.id = id;
-        this.coleccionNombre = coleccion;
+        this.coleccionNombre = nombreColeccion;
+        this.titulo = titulo;
+        this.fechaCreacion = LocalDateTime.now();
     }
 
     @Override
