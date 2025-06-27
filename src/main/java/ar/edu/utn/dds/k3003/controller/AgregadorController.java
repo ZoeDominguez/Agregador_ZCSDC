@@ -24,24 +24,6 @@ public class AgregadorController {
     public AgregadorController(FachadaAgregador fachadaAgregador) {
         this.fachadaAgregador = fachadaAgregador;
     }
-    /*
-     * @GetMapping
-     * public ResponseEntity<List<ColeccionDTO>> listarColecciones() {
-     * return ResponseEntity.ok(fachadaFuente.colecciones());
-     * }
-     * 
-     * @GetMapping("/{nombre}")
-     * public ResponseEntity<ColeccionDTO> obtenerColeccion(@PathVariable String
-     * nombre) {
-     * return ResponseEntity.ok(fachadaFuente.buscarColeccionXId(nombre));
-     * }
-     * 
-     * @PostMapping
-     * public ResponseEntity<ColeccionDTO> crearColeccion(@RequestBody ColeccionDTO
-     * coleccion) {
-     * return ResponseEntity.ok(fachadaFuente.agregar(coleccion));
-     * }
-     */
 
     @GetMapping("fuentes")
     public ResponseEntity<List<FuenteDTO>> fuentes() {

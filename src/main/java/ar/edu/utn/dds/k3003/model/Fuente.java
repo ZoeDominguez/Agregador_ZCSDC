@@ -34,12 +34,8 @@ public class Fuente {
     @Transient
     private FachadaFuente fachadaFuente;
 
-    private List<Hecho> lista_hechos = new ArrayList<>();
-
-    // private Map<String, List<Hecho>> hechosXColeccion = new HashMap<>();
-
     @OneToMany(mappedBy = "fuente", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Hecho> hechos = new ArrayList<>();
+    private List<Hecho> lista_hechos = new ArrayList<>();
 
     public List<Hecho> obtenerHechos(String coleccionId) {
         return lista_hechos;
