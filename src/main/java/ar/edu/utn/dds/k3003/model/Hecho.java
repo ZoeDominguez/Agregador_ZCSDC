@@ -1,7 +1,6 @@
 package ar.edu.utn.dds.k3003.model;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.Objects;
 
 import jakarta.persistence.*;
@@ -23,7 +22,7 @@ public class Hecho {
     private String titulo;
 
     @Column(name = "fecha_creacion")
-    private LocalDateTime fechaCreacion;
+    private LocalDate fechaCreacion;
 
     @Column(name = "descripcion", nullable = false)
     private String descripcion;
@@ -40,18 +39,14 @@ public class Hecho {
     @Column(name = "origen", nullable = false)
     private String origen;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne()
     @JoinColumn(name = "Fuente_id", referencedColumnName = "id")
     private Fuente fuente;
 
-    public Hecho() {
-    }
-
-    public Hecho(String id, String nombreColeccion, String titulo) {
-        this.id = id;
-        this.coleccionNombre = nombreColeccion;
+    public Hecho(String titulo, String id, String coleccion) {
         this.titulo = titulo;
-        this.fechaCreacion = LocalDateTime.now();
+        this.id = id;
+        this.coleccionNombre = coleccion;
     }
 
     @Override
@@ -68,5 +63,4 @@ public class Hecho {
     public int hashCode() {
         return Objects.hash(titulo);
     }
-
 }
