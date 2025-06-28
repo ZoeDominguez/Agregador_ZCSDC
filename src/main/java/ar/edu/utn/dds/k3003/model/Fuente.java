@@ -37,6 +37,8 @@ public class Fuente {
     @OneToMany(mappedBy = "fuente", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Hecho> lista_hechos = new ArrayList<>();
 
+    private Map<String, List<Hecho>> hechosXColeccion = new HashMap<>();
+
     public List<Hecho> obtenerHechos(String coleccionId) {
         return lista_hechos;
     }
