@@ -14,6 +14,10 @@ public class Coleccion {
     this.descripcion = descripcion;
   }
 
+  public Coleccion(String nombre) {
+    this.nombre = nombre;
+  }
+
   @Id
   private String nombre;
   private String descripcion;

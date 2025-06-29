@@ -20,9 +20,7 @@ import ar.edu.utn.dds.k3003.model.Hecho;
 import ar.edu.utn.dds.k3003.repository.ColeccionRepository;
 import ar.edu.utn.dds.k3003.repository.FuenteRepository;
 import ar.edu.utn.dds.k3003.repository.HechoRepository;
-import ar.edu.utn.dds.k3003.repository.InMemoryColeccionRepo;
 import ar.edu.utn.dds.k3003.repository.InMemoryFuenteRepo;
-import ar.edu.utn.dds.k3003.repository.InMemoryHechoRepo;
 
 @Service
 public class Fachada implements FachadaAgregador {
@@ -30,12 +28,12 @@ public class Fachada implements FachadaAgregador {
   private Agregador agregador = new Agregador();
 
   private final FuenteRepository fuenteRepository;
-  private final HechoRepository hechoRepository;
-  private final ColeccionRepository coleccionRepository;
+  // private final HechoRepository hechoRepository;
+  // private final ColeccionRepository coleccionRepository;
 
   public Fachada() {
-    this.coleccionRepository = new InMemoryColeccionRepo();
-    this.hechoRepository = new InMemoryHechoRepo();
+    // this.coleccionRepository = new InMemoryColeccionRepo();
+    // this.hechoRepository = new InMemoryHechoRepo();
     this.fuenteRepository = new InMemoryFuenteRepo();
   }
 
@@ -43,8 +41,8 @@ public class Fachada implements FachadaAgregador {
   public Fachada(FuenteRepository fuenteRepository, HechoRepository hechoRepository,
       ColeccionRepository coleccionRepository) {
     this.fuenteRepository = fuenteRepository;
-    this.hechoRepository = hechoRepository;
-    this.coleccionRepository = coleccionRepository;
+    // this.hechoRepository = hechoRepository;
+    // this.coleccionRepository = coleccionRepository;
   }
 
   @Override
@@ -69,6 +67,7 @@ public class Fachada implements FachadaAgregador {
 
   @Override
   public List<HechoDTO> hechos(String nombreColeccion) throws NoSuchElementException {
+    agregador.setLista_fuentes(fuenteRepository.findAll());
     List<Hecho> hechosModelo = agregador.obtenerHechosPorColeccion(nombreColeccion);
 
     if (hechosModelo == null || hechosModelo.isEmpty()) {
