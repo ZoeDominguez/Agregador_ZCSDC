@@ -16,18 +16,15 @@ import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import ar.edu.utn.dds.k3003.app.Fachada;
-import ar.edu.utn.dds.k3003.facades.FachadaAgregador;
 import ar.edu.utn.dds.k3003.facades.FachadaFuente;
 import ar.edu.utn.dds.k3003.facades.dtos.ConsensosEnum;
 import ar.edu.utn.dds.k3003.facades.dtos.FuenteDTO;
 import ar.edu.utn.dds.k3003.facades.dtos.HechoDTO;
-import ar.edu.utn.dds.k3003.tests.TestTP;
 
 @ExtendWith({ MockitoExtension.class })
-public class TestAgregador implements TestTP<FachadaAgregador> {
+public class TestAgregador {
 
-    FachadaAgregador instanciaAgregador;
-
+    Fachada fachada;
     @Mock
     FachadaFuente fuente1;
     @Mock
@@ -41,7 +38,7 @@ public class TestAgregador implements TestTP<FachadaAgregador> {
     @BeforeEach
     void setUp() {
         try {
-            this.instanciaAgregador = new Fachada();
+            fachada = new Fachada();
         } catch (Throwable e) {
             throw new RuntimeException("Error al instanciar FachadaAgregador", e);
         }
@@ -51,7 +48,7 @@ public class TestAgregador implements TestTP<FachadaAgregador> {
     @Test
     @DisplayName("Agregar Fuente")
     public void testAgregarFuente() {
-        FuenteDTO fuenteDTO = this.instanciaAgregador.agregar(new FuenteDTO("", "fuenteTest", "endpoint"));
+        FuenteDTO fuenteDTO = this.fachada.agregar(new FuenteDTO("", "fuenteTest", "endpoint"));
         Assertions.assertNotNull(fuenteDTO.id(), "FuenteDTO con un id inicializado.");
         assertEquals("fuenteTest", fuenteDTO.nombre());
         assertEquals("endpoint", fuenteDTO.endpoint());
@@ -61,10 +58,10 @@ public class TestAgregador implements TestTP<FachadaAgregador> {
     @Test
     @DisplayName("Buscar las fuentes disponibles")
     public void testListarFuentes() {
-        FuenteDTO fuenteDTO1 = this.instanciaAgregador.agregar(new FuenteDTO("", "FuenteTest1", "123"));
-        FuenteDTO fuenteDTO2 = this.instanciaAgregador.agregar(new FuenteDTO("", "FuenteTest2", "123"));
-        FuenteDTO fuenteDTO3 = this.instanciaAgregador.agregar(new FuenteDTO("", "FuenteTest3", "123"));
-        List<FuenteDTO> listaFuenteDTOs = this.instanciaAgregador.fuentes();
+        FuenteDTO fuenteDTO1 = this.fachada.agregar(new FuenteDTO("", "FuenteTest1", "123"));
+        FuenteDTO fuenteDTO2 = this.fachada.agregar(new FuenteDTO("", "FuenteTest2", "123"));
+        FuenteDTO fuenteDTO3 = this.fachada.agregar(new FuenteDTO("", "FuenteTest3", "123"));
+        List<FuenteDTO> listaFuenteDTOs = this.fachada.fuentes();
         Assertions.assertEquals(3, listaFuenteDTOs.size(),
                 "No se esta recuperando la cantidad de fuentes correctas.");
         Assertions.assertEquals("FuenteTest1", fuenteDTO1.nombre());
@@ -76,8 +73,8 @@ public class TestAgregador implements TestTP<FachadaAgregador> {
     @Test
     @DisplayName("Buscar fuente por id")
     public void testBuscarPorID() {
-        FuenteDTO fuenteDTO = this.instanciaAgregador.agregar(new FuenteDTO("", "FuenteTest", "123"));
-        FuenteDTO fuente = this.instanciaAgregador.buscarFuenteXId(fuenteDTO.id());
+        FuenteDTO fuenteDTO = this.fachada.agregar(new FuenteDTO("", "FuenteTest", "123"));
+        FuenteDTO fuente = this.fachada.buscarFuenteXId(fuenteDTO.id());
         Assertions.assertEquals(fuente.id(), fuenteDTO.id());
         Assertions.assertEquals("FuenteTest", fuente.nombre(),
                 "No se esta recuperando el nombre de la fuente correctamente.");
@@ -87,7 +84,7 @@ public class TestAgregador implements TestTP<FachadaAgregador> {
     @DisplayName("Buscar fuente por inexistente")
     public void testBuscarPorIDInexistente() {
         assertThrows(NoSuchElementException.class, () -> {
-            instanciaAgregador.hechos("fuenteInexistente");
+            fachada.hechos("fuenteInexistente");
         });
     }
 
@@ -95,9 +92,9 @@ public class TestAgregador implements TestTP<FachadaAgregador> {
     @Test
     @DisplayName("Asociar una fachada de fuente a una fuente agregada")
     void testAgregarFachadaFuente() {
-        FuenteDTO fuenteDTO = this.instanciaAgregador.agregar(new FuenteDTO("", "nombreFuente", "endpointFuente"));
+        FuenteDTO fuenteDTO = this.fachada.agregar(new FuenteDTO("", "nombreFuente", "endpointFuente"));
         Assertions.assertDoesNotThrow(() -> {
-            this.instanciaAgregador.addFachadaFuentes(fuenteDTO.id(), this.fuente1);
+            this.fachada.addFachadaFuentes(fuenteDTO.id(), this.fuente1);
         }, "No debería lanzar excepción al agregar una fachada de fuente");
 
     }
@@ -108,7 +105,7 @@ public class TestAgregador implements TestTP<FachadaAgregador> {
     @DisplayName("Busqueda de hechos de una coleccion inexistente")
     void testBuscarHechosColeccionInexistente() {
         assertThrows(NoSuchElementException.class, () -> {
-            instanciaAgregador.hechos("coleccionInexistente");
+            fachada.hechos("coleccionInexistente");
         });
     }
 
@@ -116,7 +113,7 @@ public class TestAgregador implements TestTP<FachadaAgregador> {
     @DisplayName("Busqueda de hechos usando 3 fuentes y consenso 'TODO'")
     void testBuscarHechosConsensoTodo3Fuentes_TODO() {
         this.initializeFuentes(ConsensosEnum.TODOS);
-        List<String> titulos = this.instanciaAgregador.hechos("coleccionTest").stream().map(HechoDTO::titulo).toList();
+        List<String> titulos = this.fachada.hechos("coleccionTest").stream().map(HechoDTO::titulo).toList();
         Assertions.assertEquals(6, titulos.size(),
                 "El agregador con concenso todos, esta retornando la cantidad de titulos que no deberia.");
         Assertions.assertTrue(
@@ -128,7 +125,7 @@ public class TestAgregador implements TestTP<FachadaAgregador> {
     @DisplayName("Busqueda de hechos usando 3 fuentes y consenso 'AL_MENOS_2'")
     void testBuscarHechosConsensoTodo3Fuentes_AL_MENOS_2() {
         this.initializeFuentes(ConsensosEnum.AL_MENOS_2);
-        List<String> titulos = this.instanciaAgregador.hechos("coleccionTest").stream().map(HechoDTO::titulo).toList();
+        List<String> titulos = this.fachada.hechos("coleccionTest").stream().map(HechoDTO::titulo).toList();
         Assertions.assertEquals(3, titulos.size(),
                 "El agregador con concenso al menos 2, esta retornando la cantidad de titulos que no deberia.");
         Assertions.assertTrue(
@@ -137,13 +134,13 @@ public class TestAgregador implements TestTP<FachadaAgregador> {
     }
 
     private void initializeFuentes(ConsensosEnum consenso) {
-        FuenteDTO fuenteDTO1 = this.instanciaAgregador.agregar(new FuenteDTO("", "FuenteTest1", "123"));
-        this.instanciaAgregador.addFachadaFuentes(fuenteDTO1.id(), this.fuente1);
-        FuenteDTO fuenteDTO2 = this.instanciaAgregador.agregar(new FuenteDTO("", "FuenteTest2", "123"));
-        this.instanciaAgregador.addFachadaFuentes(fuenteDTO2.id(), this.fuente2);
-        FuenteDTO fuenteDTO3 = this.instanciaAgregador.agregar(new FuenteDTO("", "FuenteTest3", "123"));
-        this.instanciaAgregador.addFachadaFuentes(fuenteDTO3.id(), this.fuente3);
-        this.instanciaAgregador.setConsensoStrategy(consenso, "coleccionTest");
+        FuenteDTO fuenteDTO1 = this.fachada.agregar(new FuenteDTO("", "FuenteTest1", "123"));
+        this.fachada.addFachadaFuentes(fuenteDTO1.id(), this.fuente1);
+        FuenteDTO fuenteDTO2 = this.fachada.agregar(new FuenteDTO("", "FuenteTest2", "123"));
+        this.fachada.addFachadaFuentes(fuenteDTO2.id(), this.fuente2);
+        FuenteDTO fuenteDTO3 = this.fachada.agregar(new FuenteDTO("", "FuenteTest3", "123"));
+        this.fachada.addFachadaFuentes(fuenteDTO3.id(), this.fuente3);
+        this.fachada.setConsensoStrategy(consenso, "coleccionTest");
         Mockito.when(this.fuente1.buscarHechosXColeccion("coleccionTest"))
                 .thenReturn(List.of(new HechoDTO("1", "coleccionTest", "titulo1"),
                         new HechoDTO("2", "coleccionTest", "titulo2"),
@@ -156,16 +153,6 @@ public class TestAgregador implements TestTP<FachadaAgregador> {
                 .thenReturn(List.of(new HechoDTO("7", "coleccionTest", "titulo1"),
                         new HechoDTO("8", "coleccionTest", "titulo4"),
                         new HechoDTO("9", "coleccionTest", "titulo2"), new HechoDTO("10", "coleccionTest", "titulo6")));
-    }
-
-    @Override
-    public String paquete() {
-        return "ar.edi.itn.dds.k3003.model";
-    }
-
-    @Override
-    public Class<FachadaAgregador> clase() {
-        return FachadaAgregador.class;
     }
 
 }
