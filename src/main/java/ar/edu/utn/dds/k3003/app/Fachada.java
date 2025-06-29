@@ -6,6 +6,9 @@ import java.util.NoSuchElementException;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import ar.edu.utn.dds.k3003.facades.FachadaAgregador;
 import ar.edu.utn.dds.k3003.facades.FachadaFuente;
 import ar.edu.utn.dds.k3003.facades.dtos.ConsensosEnum;
@@ -14,32 +17,54 @@ import ar.edu.utn.dds.k3003.facades.dtos.HechoDTO;
 import ar.edu.utn.dds.k3003.model.Agregador;
 import ar.edu.utn.dds.k3003.model.Fuente;
 import ar.edu.utn.dds.k3003.model.Hecho;
+import ar.edu.utn.dds.k3003.repository.ColeccionRepository;
+import ar.edu.utn.dds.k3003.repository.FuenteRepository;
+import ar.edu.utn.dds.k3003.repository.HechoRepository;
+import ar.edu.utn.dds.k3003.repository.InMemoryColeccionRepo;
+import ar.edu.utn.dds.k3003.repository.InMemoryFuenteRepo;
+import ar.edu.utn.dds.k3003.repository.InMemoryHechoRepo;
 
+@Service
 public class Fachada implements FachadaAgregador {
 
   private Agregador agregador = new Agregador();
+
+  private final FuenteRepository fuenteRepository;
+  private final HechoRepository hechoRepository;
+  private final ColeccionRepository coleccionRepository;
+
+  public Fachada() {
+    this.coleccionRepository = new InMemoryColeccionRepo();
+    this.hechoRepository = new InMemoryHechoRepo();
+    this.fuenteRepository = new InMemoryFuenteRepo();
+  }
+
+  @Autowired
+  public Fachada(FuenteRepository fuenteRepository, HechoRepository hechoRepository,
+      ColeccionRepository coleccionRepository) {
+    this.fuenteRepository = fuenteRepository;
+    this.hechoRepository = hechoRepository;
+    this.coleccionRepository = coleccionRepository;
+  }
 
   @Override
   public FuenteDTO agregar(FuenteDTO fuenteDto) {
     String id = UUID.randomUUID().toString();
     Fuente fuente = new Fuente(id, fuenteDto.nombre(), fuenteDto.endpoint());
+    fuenteRepository.save(fuente);
     return convertirAFuenteDTO(agregador.agregarFuente(fuente));
   }
 
   @Override
   public List<FuenteDTO> fuentes() {
-    return agregador.getLista_fuentes().stream().map(this::convertirAFuenteDTO).collect(Collectors.toList());
+    return fuenteRepository.findAll().stream().map(this::convertirAFuenteDTO).collect(Collectors.toList());
   }
 
   @Override
   public FuenteDTO buscarFuenteXId(String fuenteId) throws NoSuchElementException {
-    Fuente fuente = agregador.getLista_fuentes().stream().filter(f -> f.getId().equals(fuenteId)).findFirst()
-        .orElse(null);
-    if (fuente == null) {
-      throw new NoSuchElementException("Fuente no encontrada: " + fuenteId);
-    }
-    ;
-    return convertirAFuenteDTO(fuente);
+    return fuenteRepository.findById(fuenteId)
+        .map(this::convertirAFuenteDTO)
+        .orElseThrow(() -> new NoSuchElementException("Fuente no encontrada: " + fuenteId));
   }
 
   @Override

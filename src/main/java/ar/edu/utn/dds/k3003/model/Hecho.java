@@ -21,9 +21,6 @@ public class Hecho {
     @Column(name = "titulo", nullable = false)
     private String titulo;
 
-    @Column(name = "fecha_creacion")
-    private LocalDate fechaCreacion;
-
     @Column(name = "descripcion", nullable = false)
     private String descripcion;
 
