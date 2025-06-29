@@ -7,16 +7,16 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("api/agregador")
-public class AgregadorController {
+@RequestMapping("api/consenso")
+public class ConsensoController {
 
     private final FachadaAgregador fachadaAgregador;
 
-    public AgregadorController(FachadaAgregador fachadaAgregador) {
+    public ConsensoController(FachadaAgregador fachadaAgregador) {
         this.fachadaAgregador = fachadaAgregador;
     }
 
-    @PatchMapping("/consenso")
+    @PatchMapping
     public ResponseEntity<Void> configurarConsenso(
             @RequestParam String coleccion,
             @RequestParam ConsensosEnum tipo) {

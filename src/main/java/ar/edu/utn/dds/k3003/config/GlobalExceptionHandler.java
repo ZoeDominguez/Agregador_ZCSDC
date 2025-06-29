@@ -36,4 +36,4 @@ public class GlobalExceptionHandler {
         response.put("message", "An unexpected error occurred");
         return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
     }
-} 
+}

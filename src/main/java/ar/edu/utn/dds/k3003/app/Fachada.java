@@ -17,9 +17,7 @@ import ar.edu.utn.dds.k3003.facades.dtos.HechoDTO;
 import ar.edu.utn.dds.k3003.model.Agregador;
 import ar.edu.utn.dds.k3003.model.Fuente;
 import ar.edu.utn.dds.k3003.model.Hecho;
-import ar.edu.utn.dds.k3003.repository.ColeccionRepository;
 import ar.edu.utn.dds.k3003.repository.FuenteRepository;
-import ar.edu.utn.dds.k3003.repository.HechoRepository;
 import ar.edu.utn.dds.k3003.repository.InMemoryFuenteRepo;
 
 @Service
@@ -28,21 +26,14 @@ public class Fachada implements FachadaAgregador {
   private Agregador agregador = new Agregador();
 
   private final FuenteRepository fuenteRepository;
-  // private final HechoRepository hechoRepository;
-  // private final ColeccionRepository coleccionRepository;
 
-  public Fachada() {
-    // this.coleccionRepository = new InMemoryColeccionRepo();
-    // this.hechoRepository = new InMemoryHechoRepo();
+  protected Fachada() {
     this.fuenteRepository = new InMemoryFuenteRepo();
   }
 
   @Autowired
-  public Fachada(FuenteRepository fuenteRepository, HechoRepository hechoRepository,
-      ColeccionRepository coleccionRepository) {
+  public Fachada(FuenteRepository fuenteRepository) {
     this.fuenteRepository = fuenteRepository;
-    // this.hechoRepository = hechoRepository;
-    // this.coleccionRepository = coleccionRepository;
   }
 
   @Override
