@@ -1,9 +1,7 @@
 package ar.edu.utn.dds.k3003.model;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import ar.edu.utn.dds.k3003.facades.FachadaFuente;
 import jakarta.persistence.CascadeType;
@@ -36,8 +34,6 @@ public class Fuente {
 
     @OneToMany(mappedBy = "fuente", cascade = CascadeType.ALL)
     private List<Hecho> lista_hechos = new ArrayList<>();
-
-    private Map<String, List<Hecho>> hechosXColeccion = new HashMap<>();
 
     public List<Hecho> obtenerHechos(String coleccionId) {
         return lista_hechos;
