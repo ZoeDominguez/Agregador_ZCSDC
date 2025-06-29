@@ -9,13 +9,12 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
-import ar.edu.utn.dds.k3003.WebApp;
 import ar.edu.utn.dds.k3003.app.Fachada;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest(classes = { WebApp.class })
+@SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 public class ConsensoControllerTest {

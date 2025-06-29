@@ -11,7 +11,6 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
-import ar.edu.utn.dds.k3003.WebApp;
 import ar.edu.utn.dds.k3003.app.Fachada;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -21,7 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.util.List;
 
-@SpringBootTest(classes = { WebApp.class })
+@SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 public class FuenteControllerTest {
