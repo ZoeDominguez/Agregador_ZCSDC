@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/colecciones")
+@RequestMapping("/coleccion")
 public class ColeccionController {
 
     private final FachadaAgregador fachadaAgregador;

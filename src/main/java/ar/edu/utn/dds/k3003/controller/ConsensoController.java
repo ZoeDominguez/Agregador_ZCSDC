@@ -1,13 +1,13 @@
 package ar.edu.utn.dds.k3003.controller;
 
+import ar.edu.utn.dds.k3003.controller.dtos.ConsensoRequest;
 import ar.edu.utn.dds.k3003.facades.FachadaAgregador;
-import ar.edu.utn.dds.k3003.facades.dtos.ConsensosEnum;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("api/consenso")
+@RequestMapping("/consenso")
 public class ConsensoController {
 
     private final FachadaAgregador fachadaAgregador;
@@ -19,8 +19,9 @@ public class ConsensoController {
     @PatchMapping
     public ResponseEntity<Void> configurarConsenso(
             @RequestParam String coleccion,
-            @RequestParam ConsensosEnum tipo) {
-        fachadaAgregador.setConsensoStrategy(tipo, coleccion);
+            @RequestBody ConsensoRequest request) {
+
+        fachadaAgregador.setConsensoStrategy(request.getTipo(), coleccion);
         return ResponseEntity.noContent().build();
     }
 

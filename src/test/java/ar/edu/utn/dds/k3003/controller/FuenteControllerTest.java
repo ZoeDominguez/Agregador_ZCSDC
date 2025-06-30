@@ -38,7 +38,7 @@ public class FuenteControllerTest {
     public void fuentes_DeberiaRetornarListaVacia() throws Exception {
         when(fachadaMock.fuentes()).thenReturn(List.of());
 
-        mockMvc.perform(get("/api/fuentes"))
+        mockMvc.perform(get("/fuentes"))
                 .andExpect(status().isOk())
                 .andExpect(content().json("[]"));
     }
@@ -49,7 +49,7 @@ public class FuenteControllerTest {
 
         when(fachadaMock.agregar(any(FuenteDTO.class))).thenReturn(fuenteDTO);
 
-        mockMvc.perform(post("/api/fuentes")
+        mockMvc.perform(post("/fuentes")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(fuenteDTO)))
                 .andExpect(status().isOk())

@@ -32,7 +32,7 @@ public class ColeccionControllerTest {
     public void listarHechosPorColeccion_DeberiaRetornarNotFoundSiNoHayHechos() throws Exception {
         when(fachadaMock.hechos(anyString())).thenThrow(new NoSuchElementException("Colección no encontrada"));
 
-        mockMvc.perform(get("/api/colecciones/test/hechos"))
+        mockMvc.perform(get("/coleccion/test/hechos"))
                 .andExpect(status().isNotFound());
     }
 }
