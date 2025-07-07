@@ -27,12 +27,11 @@ public class ConsensoControllerTest {
 
     @Test
     public void configurarConsenso_DeberiaRetornarNoContent() throws Exception {
-        String jsonBody = "{ \"tipo\": \"" + ConsensosEnum.TODOS.name() + "\" }";
+        String json = "{ \"tipo\": \"TODOS\", \"coleccion\": \"noticias\" }";
 
         mockMvc.perform(patch("/consenso")
-                .param("coleccion", "noticias") // coleccion sigue como query param
                 .contentType("application/json")
-                .content(jsonBody))
+                .content(json))
                 .andExpect(status().isNoContent());
     }
 

@@ -1,7 +1,9 @@
 package ar.edu.utn.dds.k3003.controller;
 
-import ar.edu.utn.dds.k3003.controller.dtos.ConsensoRequest;
 import ar.edu.utn.dds.k3003.facades.FachadaAgregador;
+import ar.edu.utn.dds.k3003.facades.dtos.ConsensosEnum;
+
+import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,11 +19,11 @@ public class ConsensoController {
     }
 
     @PatchMapping
-    public ResponseEntity<Void> configurarConsenso(
-            @RequestParam String coleccion,
-            @RequestBody ConsensoRequest request) {
+    public ResponseEntity<Void> configurarConsenso(@RequestBody Map<String, String> body) {
+        ConsensosEnum consenso = ConsensosEnum.valueOf(body.get("tipo").toUpperCase());
+        String coleccion = body.get("coleccion");
 
-        fachadaAgregador.setConsensoStrategy(request.getTipo(), coleccion);
+        fachadaAgregador.setConsensoStrategy(consenso, coleccion);
         return ResponseEntity.noContent().build();
     }
 
