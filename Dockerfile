@@ -6,7 +6,7 @@ COPY src src
 
 # Copy Maven wrapper
 COPY mvnw .
-# COPY .mvn .mvn
+ COPY .mvn .mvn
 
 # Set execution permission for the Maven wrapper
 RUN chmod +x ./mvnw
@@ -18,5 +18,5 @@ VOLUME /tmp
 
 # Copy the JAR from the build stage
 COPY --from=build /app/target/*.jar app.jar
-ENTRYPOINT ["java","-classpath","TPDDSApp.jar","ar.edu.utn.dds.k3003.app.Application"]
+ENTRYPOINT ["java","-jar","/app.jar"]
 EXPOSE 8080
